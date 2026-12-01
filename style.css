@@ -1,0 +1,95 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #1b2a33;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #f4f1e8;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+canvas { display: block; position: fixed; inset: 0; }
+.hidden { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+.bars {
+  position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 10px;
+  background: rgba(16, 26, 32, .62); border-radius: 12px; padding: 8px 10px; width: 190px;
+}
+.bar { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 3px 0; }
+.bar span { width: 46px; opacity: .85; }
+.track { flex: 1; height: 8px; background: rgba(255,255,255,.12); border-radius: 6px; overflow: hidden; }
+.fill { height: 100%; width: 100%; border-radius: 6px; transition: width .15s linear; }
+.fill.hp { background: #e0625a; }
+.fill.st { background: #9fe3ea; }
+.fill.hu { background: #e8b65a; }
+.clock { font-size: 12px; opacity: .8; margin-top: 4px; }
+
+.quests {
+  position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 56px; max-width: min(300px, 48vw);
+  background: rgba(16, 26, 32, .62); border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.35;
+}
+.quests .q { margin: 2px 0 6px; }
+.quests .q:last-child { margin-bottom: 2px; }
+.quests .qt { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #9fe3ea; }
+.quests .qt.side { color: #e8b65a; }
+.quests .done { opacity: .55; text-decoration: line-through; }
+
+.icon-btn {
+  position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; pointer-events: auto;
+  width: 38px; height: 38px; border-radius: 10px; border: 0; background: rgba(16,26,32,.62); color: #fff;
+  font-weight: 800; font-size: 14px;
+}
+
+.toast {
+  position: fixed; left: 50%; top: 22%; transform: translateX(-50%); pointer-events: none;
+  background: rgba(16,26,32,.85); padding: 10px 16px; border-radius: 12px; font-size: 15px; text-align: center;
+  opacity: 0; transition: opacity .3s; max-width: 88vw;
+}
+.toast.show { opacity: 1; }
+
+.dialog {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom));
+  width: min(620px, 94vw); background: rgba(16,26,32,.92); border: 2px solid #9fe3ea55; border-radius: 14px;
+  padding: 12px 16px 10px;
+}
+.dlg-name { font-weight: 800; color: #9fe3ea; margin-bottom: 4px; }
+.dlg-text { font-size: 16px; line-height: 1.4; min-height: 44px; }
+.dlg-hint { font-size: 11px; opacity: .55; text-align: right; margin-top: 6px; }
+
+.touch { position: fixed; inset: 0; pointer-events: none; }
+.tbtn {
+  position: absolute; pointer-events: auto; border: 0; border-radius: 50%; color: #10202a; font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35); touch-action: none;
+}
+.tbtn.gust {
+  right: calc(22px + env(safe-area-inset-right)); bottom: calc(34px + env(safe-area-inset-bottom));
+  width: 88px; height: 88px; background: #bdf1f5; font-size: 15px;
+}
+.tbtn.action {
+  right: calc(122px + env(safe-area-inset-right)); bottom: calc(26px + env(safe-area-inset-bottom));
+  width: 66px; height: 66px; background: #f2d28c; font-size: 13px;
+}
+.tbtn:active { transform: scale(.94); }
+
+.overlay {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, rgba(60,110,130,.55), rgba(10,18,24,.92));
+}
+.card { width: min(420px, 90vw); text-align: center; }
+.card h1 { font-size: 54px; margin: 0 0 6px; letter-spacing: .06em; color: #dff7f9; text-shadow: 0 4px 24px #9fe3ea66; }
+.card h2 { margin: 0 0 16px; }
+.sub { opacity: .8; margin: 0 0 22px; }
+.big {
+  display: block; width: 100%; padding: 14px; margin: 10px 0; border: 0; border-radius: 12px;
+  background: #bdf1f5; color: #10202a; font-size: 17px; font-weight: 800;
+}
+.big.ghost { background: transparent; color: #f4f1e8; border: 2px solid #f4f1e855; }
+.help { font-size: 12px; opacity: .7; margin-top: 18px; line-height: 1.4; }
+.help p { margin: 6px 0; }
+
+@media (max-width: 520px) {
+  .bars { width: 150px; padding: 6px 8px; }
+  .bar span { width: 40px; font-size: 11px; }
+  .quests {
+    font-size: 11px; left: 10px; right: auto; max-width: 62vw;
+    top: calc(104px + env(safe-area-inset-top));
+  }
+  .toast { top: 40%; font-size: 14px; }
+}
