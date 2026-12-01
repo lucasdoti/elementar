@@ -1,4 +1,4 @@
-# Ventania
+# Elementar
 
 Jogo de sobrevivência em mundo aberto sobre um jovem do **Povo do Sopro** que aprende a dominar o ar e, ao longo da jornada, a água, a terra e o fogo. Tem uma história principal para seguir e um mundo livre para explorar, com missões secundárias.
 

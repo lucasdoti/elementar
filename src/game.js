@@ -1,4 +1,4 @@
-// Ventania: protótipo de sobrevivência em mundo aberto.
+// Elementar: protótipo de sobrevivência em mundo aberto.
 // Tudo em um arquivo, sem dependências, para rodar em qualquer navegador (e na Vercel como site estático).
 'use strict';
 
@@ -197,10 +197,10 @@ function save() {
   S.p = { x: player.x, y: player.y, hp: S.p.hp, st: S.p.st, hu: S.p.hu, fx: player.fx, fy: player.fy };
   S.goats = goats.map((g) => ({ x: g.x, y: g.y, following: g.following, secured: g.secured }));
   S.bushes = bushes.map((b) => (b.berries ? 1 : 0));
-  try { localStorage.setItem('ventania-save-v1', JSON.stringify(S)); } catch (e) { /* armazenamento indisponível */ }
+  try { localStorage.setItem('elementar-save-v1', JSON.stringify(S)); } catch (e) { /* armazenamento indisponível */ }
 }
 function loadSave() {
-  try { const s = localStorage.getItem('ventania-save-v1'); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+  try { const s = localStorage.getItem('elementar-save-v1'); return s ? JSON.parse(s) : null; } catch (e) { return null; }
 }
 
 // ---------- inimigos ----------
@@ -835,11 +835,11 @@ $('btn-continue').addEventListener('click', () => startGame(Object.assign(freshS
 $('btn-new').addEventListener('click', () => startGame(freshState()));
 $('btn-resume').addEventListener('click', () => togglePause());
 $('btn-restart').addEventListener('click', () => {
-  try { localStorage.removeItem('ventania-save-v1'); } catch (e) { /* ignorado */ }
+  try { localStorage.removeItem('elementar-save-v1'); } catch (e) { /* ignorado */ }
   location.reload();
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && running) { save(); if (!paused) togglePause(); } });
 requestAnimationFrame(frame);
 
 // para testes automatizados
-window.__ventania = { get state() { return S; }, player, get enemies() { return enemies; }, get goats() { return goats; }, startGame, freshState, gust, actionPressed, talkTo, NPCS, PEN };
+window.__elementar = { get state() { return S; }, player, get enemies() { return enemies; }, get goats() { return goats; }, startGame, freshState, gust, actionPressed, talkTo, NPCS, PEN };
