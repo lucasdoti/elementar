@@ -6,8 +6,16 @@
   <meta name="theme-color" content="#1b2a33" />
   <title>Elementar</title>
   <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="mode3d">
   <canvas id="game"></canvas>
 
   <div id="hud" class="hidden">
@@ -19,6 +27,10 @@
     </div>
     <div id="quests" class="quests"></div>
     <button id="btn-pause" class="icon-btn" aria-label="Pausar">II</button>
+    <div id="marker" class="marker hidden"><div class="arrow"></div><div class="dist"></div></div>
+    <div id="floaters"></div>
+    <div id="prompt" class="prompt hidden"></div>
+    <div id="crosshair" class="crosshair hidden"></div>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -30,7 +42,11 @@
   </div>
 
   <div id="touch" class="touch hidden">
+    <div id="joy" class="joy hidden"><div id="joy-knob" class="joy-knob"></div></div>
     <button id="btn-action" class="tbtn action hidden">Ação</button>
+    <button id="btn-spin" class="tbtn spin hidden">Rede&shy;moinho</button>
+    <button id="btn-dash" class="tbtn dash">Impulso</button>
+    <button id="btn-jump" class="tbtn jump">Pular</button>
     <button id="btn-gust" class="tbtn gust">Rajada</button>
   </div>
 
@@ -38,11 +54,13 @@
     <div class="card">
       <h1>Elementar</h1>
       <p class="sub">Aprenda a dominar o ar. Depois, a água, a terra e o fogo.</p>
+      <p id="loading" class="loading">Carregando o mundo...</p>
       <button id="btn-continue" class="big hidden">Continuar</button>
-      <button id="btn-new" class="big">Novo jogo</button>
+      <button id="btn-new" class="big hidden">Novo jogo</button>
       <div class="help">
-        <p><b>Computador:</b> WASD ou setas para andar · Espaço ou clique para a Rajada · E para conversar, comer e chamar</p>
-        <p><b>Celular:</b> arraste do lado esquerdo para andar · botões à direita</p>
+        <p><b>Computador:</b> clique na tela para controlar a câmera com o mouse · WASD anda · Espaço pula (no ar: Salto do Vento, segure para planar) · clique ou J: Rajada · Shift: Impulso · Q: Redemoinho · E: conversar, comer e chamar</p>
+        <p><b>Celular:</b> lado esquerdo anda · arraste o lado direito para girar a câmera · botões à direita</p>
+        <p><a href="classico.html">Jogar a versão clássica 2D</a></p>
       </div>
     </div>
   </div>
@@ -55,6 +73,15 @@
     </div>
   </div>
 
-  <script src="src/game.js"></script>
+  <script type="module" src="src/main.js"></script>
+  <script>
+    // se o módulo 3D não carregar (sem internet ou navegador antigo), avisa e oferece a versão 2D
+    setTimeout(function () {
+      if (!window.__elementarReady) {
+        document.getElementById('loading').innerHTML =
+          'Não foi possível carregar o modo 3D. Verifique a internet ou <a href="classico.html">jogue a versão clássica 2D</a>.';
+      }
+    }, 12000);
+  </script>
 </body>
 </html>

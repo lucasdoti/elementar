@@ -6,20 +6,26 @@ Este repositório tem o **protótipo jogável no navegador** (capítulo 1) e o d
 
 ## Como jogar
 
-Abra `index.html` num servidor estático qualquer:
+Jogue direto no navegador: **https://lucasdoti.github.io/elementar/** (versão 3D). A versão 2D original continua em `classico.html`.
 
-```bash
-npx serve .          # ou: python3 -m http.server
-```
+Para rodar localmente, abra a pasta num servidor estático qualquer (`npx serve .` ou `python -m http.server`). O 3D usa Three.js carregado de CDN, então precisa de internet.
 
 | | Computador | Celular |
 |---|---|---|
 | Andar | WASD ou setas | arraste no lado esquerdo da tela |
-| Rajada | Espaço, J ou clique (mira no mouse) | botão **Rajada** |
-| Conversar / comer / chamar | E ou Enter | botão **Ação** (aparece quando há algo perto) |
+| Câmera | clique na tela e mova o mouse (roda = zoom) | arraste no lado direito da tela |
+| Pular / Salto do Vento / planar | Espaço (de novo no ar; segure para planar) | botão **Pular** |
+| Rajada | clique ou J | botão **Rajada** |
+| Impulso (avanço rápido) | Shift ou botão direito | botão **Impulso** |
+| Redemoinho (depois do capítulo 1) | Q | botão **Redemoinho** |
+| Conversar / comer / chamar | E ou Enter | botão **Ação** |
 | Pausar | Esc ou P | botão **II** |
 
 O progresso é salvo automaticamente no navegador a cada 5 segundos.
+
+## Visual 3D
+
+Estilo desenho animado: Three.js com `MeshToonMaterial` (luz em 3 faixas), contorno preto por casca invertida em personagens, casas e árvores, céu em degradê com ciclo de dia e noite, nuvens fofas e sombras reais no computador (no celular, sombras simples para ficar leve). Árvores, pedras, grama e flores usam instâncias para rodar bem em celular.
 
 ## Deploy na Vercel
 
@@ -90,12 +96,14 @@ Cada elemento também desbloqueia **acesso a novas áreas** do mundo aberto (pon
 ## Estrutura do código
 
 ```
-index.html     telas, HUD e controles de toque
-style.css      visual da interface
-src/game.js    mundo, entidades, missões, desenho no canvas e laço do jogo
+index.html     jogo 3D: telas, HUD e controles de toque
+src/main.js    jogo 3D: terreno, aldeia, personagens, golpes de ar, missões e laço
+classico.html  versão 2D original
+src/game.js    versão 2D original (Canvas 2D)
+style.css      visual da interface (compartilhado)
 ```
 
-Sem dependências e sem build. O jogo é desenhado em Canvas 2D, com a câmera seguindo o jogador e uma grade espacial para as colisões.
+Sem build. O 3D importa o Three.js por importmap (CDN jsdelivr). A lógica do mundo roda no plano (x, z) com uma grade espacial para colisões, e a altura vem de uma função de relevo (a aldeia fica num platô).
 
 ## Próximos passos
 
@@ -103,4 +111,4 @@ Sem dependências e sem build. O jogo é desenhado em Canvas 2D, com a câmera s
 2. Salto do Vento e primeiro obstáculo que exige essa habilidade.
 3. Inventário simples e cozinha no acampamento.
 4. Capítulo 2: o Lago Espelhado e a dobra de água.
-5. Trocar a arte geométrica por sprites desenhados.
+5. Modelos 3D próprios (feitos no Blender) no lugar das formas geométricas.

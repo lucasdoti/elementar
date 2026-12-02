@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b2a33" />
+  <title>Elementar (clássico 2D)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="bars">
+      <div class="bar"><span>Vida</span><div class="track"><div id="bar-hp" class="fill hp"></div></div></div>
+      <div class="bar"><span>Fôlego</span><div class="track"><div id="bar-st" class="fill st"></div></div></div>
+      <div class="bar"><span>Fome</span><div class="track"><div id="bar-hu" class="fill hu"></div></div></div>
+      <div id="clock" class="clock"></div>
+    </div>
+    <div id="quests" class="quests"></div>
+    <button id="btn-pause" class="icon-btn" aria-label="Pausar">II</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="dialog" class="dialog hidden">
+    <div id="dlg-name" class="dlg-name"></div>
+    <div id="dlg-text" class="dlg-text"></div>
+    <div class="dlg-hint">toque / E para continuar</div>
+  </div>
+
+  <div id="touch" class="touch hidden">
+    <button id="btn-action" class="tbtn action hidden">Ação</button>
+    <button id="btn-gust" class="tbtn gust">Rajada</button>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="card">
+      <h1>Elementar</h1>
+      <p class="sub">Aprenda a dominar o ar. Depois, a água, a terra e o fogo.</p>
+      <button id="btn-continue" class="big hidden">Continuar</button>
+      <button id="btn-new" class="big">Novo jogo</button>
+      <div class="help">
+        <p><b>Computador:</b> WASD ou setas para andar · Espaço ou clique para a Rajada · E para conversar, comer e chamar</p>
+        <p><b>Celular:</b> arraste do lado esquerdo para andar · botões à direita</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="card">
+      <h2>Pausado</h2>
+      <button id="btn-resume" class="big">Voltar ao jogo</button>
+      <button id="btn-restart" class="big ghost">Recomeçar do zero</button>
+    </div>
+  </div>
+
+  <script src="src/game.js"></script>
+</body>
+</html>

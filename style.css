@@ -93,3 +93,61 @@ canvas { display: block; position: fixed; inset: 0; }
   }
   .toast { top: 40%; font-size: 14px; }
 }
+
+/* ---------- modo 3D ---------- */
+.loading { opacity: .75; font-size: 14px; }
+.help a, .loading a { color: #9fe3ea; }
+.tbtn.jump {
+  right: calc(122px + env(safe-area-inset-right)); bottom: calc(26px + env(safe-area-inset-bottom));
+  width: 66px; height: 66px; background: #e6f7f9; font-size: 13px;
+}
+.tbtn.dash {
+  right: calc(30px + env(safe-area-inset-right)); bottom: calc(134px + env(safe-area-inset-bottom));
+  width: 62px; height: 62px; background: #cfe8ff; font-size: 12px;
+}
+.tbtn.spin {
+  right: calc(104px + env(safe-area-inset-right)); bottom: calc(110px + env(safe-area-inset-bottom));
+  width: 62px; height: 62px; background: #d9ccff; font-size: 10px; line-height: 1.05;
+}
+.mode3d .tbtn.action { right: calc(196px + env(safe-area-inset-right)); bottom: calc(40px + env(safe-area-inset-bottom)); background: #f2d28c; }
+.tbtn.cool { opacity: .45; }
+
+.joy {
+  position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.25); pointer-events: none;
+}
+.joy-knob {
+  position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  background: rgba(255,255,255,.45);
+}
+
+.marker { position: absolute; left: 0; top: 0; pointer-events: none; text-align: center; transform: translate(-50%, -50%); }
+.marker .arrow {
+  width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; background: rgba(16,26,32,.65); position: relative;
+}
+.marker .arrow::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -7px 0 0 -5px;
+  border-left: 13px solid #9fe3ea; border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+}
+.marker.onscreen .arrow { display: none; }
+.marker .dist {
+  font-size: 12px; font-weight: 700; color: #dff7f9; text-shadow: 0 1px 3px #000a; margin-top: 2px;
+}
+
+#floaters { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.floater {
+  position: absolute; font-weight: 800; font-size: 15px; transform: translate(-50%, -50%);
+  text-shadow: 0 2px 0 #1b1b2a, 0 0 4px #1b1b2a; white-space: nowrap;
+}
+
+.prompt {
+  position: absolute; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: rgba(16,26,32,.75); padding: 8px 14px; border-radius: 10px; font-size: 14px;
+}
+.prompt b {
+  display: inline-block; background: #f2d28c; color: #10202a; border-radius: 6px; padding: 0 7px; margin-right: 6px;
+}
+.crosshair {
+  position: absolute; left: 50%; top: 45%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+  background: #ffffffaa; box-shadow: 0 0 0 2px #0004;
+}
